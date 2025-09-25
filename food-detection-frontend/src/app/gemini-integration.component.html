@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>Integración con Google Gemini</h1>
+
+  <div class="upload-section">
+    <h2>Detección de Alimentos</h2>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    <button (click)="onSubmitDetection()" [disabled]="!selectedFile || loading">Detectar Alimentos</button>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">
+    Cargando...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="detectionResult" class="results-section">
+    <h3>Resultado de Detección de Alimentos:</h3>
+    <pre>{{ detectionResult | json }}</pre>
+  </div>
+</div>
